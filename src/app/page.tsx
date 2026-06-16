@@ -171,9 +171,6 @@ export default function LandingPage() {
               <Button asChild size="lg" className="bg-primary hover:bg-accent text-white px-12 h-14 text-lg font-semibold shadow-xl shadow-primary/10">
                 <Link href="/register">Begin Your Narrative</Link>
               </Button>
-              <Button variant="ghost" className="text-primary gap-2 font-medium">
-                Contact Concierge <ChevronRight size={18} />
-              </Button>
             </div>
           </div>
           {/* Decorative Elements */}
@@ -206,7 +203,6 @@ export default function LandingPage() {
             <ul className="space-y-4 text-sm text-muted-foreground font-light">
               <li>Our Philosophy</li>
               <li>The Curation</li>
-              <li>Contact Concierge</li>
             </ul>
           </div>
           <div className="space-y-8">
