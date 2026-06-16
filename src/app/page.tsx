@@ -180,7 +180,7 @@ export default function LandingPage() {
       </main>
 
       <footer className="bg-white border-t py-24">
-        <div className="container mx-auto px-6 grid md:grid-cols-4 gap-16">
+        <div className="container mx-auto px-6 grid md:grid-cols-3 gap-16">
           <div className="space-y-8">
             <div className="flex items-center gap-2">
               <span className="text-3xl font-headline font-bold text-primary">EverAfter</span>
@@ -189,14 +189,6 @@ export default function LandingPage() {
             <p className="text-sm text-muted-foreground leading-relaxed font-light italic">
               Preserve the moment.
             </p>
-          </div>
-          <div className="space-y-8">
-            <h4 className="text-[10px] font-bold uppercase tracking-[0.3em] text-primary">Experience</h4>
-            <ul className="space-y-4 text-sm text-muted-foreground font-light">
-              <li>Botanical Frames</li>
-              <li>Watercolor Filters</li>
-              <li>Bespoke Props</li>
-            </ul>
           </div>
           <div className="space-y-8">
             <h4 className="text-[10px] font-bold uppercase tracking-[0.3em] text-primary flex items-center gap-2">
