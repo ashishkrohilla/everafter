@@ -78,7 +78,7 @@ export default function LandingPage() {
         {/* Stats Section */}
         <section className="py-24 border-y bg-white/50 backdrop-blur-sm">
           <div className="container mx-auto px-6">
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-12">
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-12 max-w-5xl mx-auto">
               {STATS.map((stat, idx) => (
                 <div key={idx} className="text-center space-y-2 flex flex-col justify-center min-h-[120px]">
                   <p className={cn(
