@@ -59,7 +59,7 @@ export default function LandingPage() {
                 <span className="italic text-primary">Photobooth</span>
               </h1>
               <p className="text-lg md:text-xl font-light text-muted-foreground max-w-xl italic">
-                Preserving the organic beauty of your celebrations through refined technology and botanical aesthetics.
+                Preserve the moment.
               </p>
               <div className="flex flex-wrap gap-4 pt-4">
                 <Button size="lg" asChild className="bg-primary text-white hover:bg-accent px-10 h-14 text-base font-semibold shadow-lg shadow-primary/20">
