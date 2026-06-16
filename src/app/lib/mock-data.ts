@@ -75,5 +75,29 @@ export const SERVICES = [
 export const STATS = [
   { label: 'Events Managed', value: '100+' },
   { label: 'Happy Clients', value: '98%' },
-  { label: 'Photos Captured', value: '250k+' }
+  { label: 'Posted Reviews', value: '500+' }
+];
+
+export const REVIEWS = [
+  {
+    name: 'Ananya Deshmukh',
+    role: 'Bride',
+    comment: 'The botanical setup was breathtaking. It felt like a piece of art in our wedding hall. The AI photo quality is simply unmatched.',
+    rating: 5,
+    image: 'https://picsum.photos/seed/review1/100/100'
+  },
+  {
+    name: 'Vikram Singh',
+    role: 'Corporate Planner',
+    comment: 'Exceptional service and the AI enhancement made every photo look professional. A huge hit at our annual luxury gala.',
+    rating: 5,
+    image: 'https://picsum.photos/seed/review2/100/100'
+  },
+  {
+    name: 'Ishaan Malhotra',
+    role: 'Birthday Host',
+    comment: 'EverAfter made my daughter\'s 16th birthday unforgettable. The digital gallery was available instantly and the props were top-tier.',
+    rating: 5,
+    image: 'https://picsum.photos/seed/review3/100/100'
+  }
 ];
