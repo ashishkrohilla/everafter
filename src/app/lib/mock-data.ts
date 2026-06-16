@@ -73,8 +73,8 @@ export const SERVICES = [
 ];
 
 export const STATS = [
-  { label: 'Events Managed', value: '1,200+' },
+  { label: 'Events Managed', value: '100+' },
   { label: 'Happy Clients', value: '98%' },
   { label: 'Photos Captured', value: '250k+' },
-  { label: 'Service Locations', value: '15+' }
+  { label: 'Service Locations', value: 'All over Mumbai and Navi Mumbai' }
 ];

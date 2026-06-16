@@ -6,6 +6,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Heart, Briefcase, Sparkles, Megaphone, ChevronRight, CheckCircle2 } from 'lucide-react';
 import { SERVICES, STATS, PACKAGES } from '@/app/lib/mock-data';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
+import { cn } from '@/lib/utils';
 
 export default function LandingPage() {
   const heroImg = PlaceHolderImages.find(img => img.id === 'hero-bg');
@@ -77,11 +78,16 @@ export default function LandingPage() {
         {/* Stats Section */}
         <section className="py-24 border-y bg-white/50 backdrop-blur-sm">
           <div className="container mx-auto px-6">
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-12">
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-12">
               {STATS.map((stat, idx) => (
-                <div key={idx} className="text-center space-y-2">
-                  <p className="text-4xl md:text-6xl font-headline font-bold text-primary/80">{stat.value}</p>
-                  <p className="text-xs uppercase tracking-widest text-muted-foreground font-bold">{stat.label}</p>
+                <div key={idx} className="text-center space-y-2 flex flex-col justify-center min-h-[120px]">
+                  <p className={cn(
+                    "font-headline font-bold text-primary/80 leading-tight transition-all",
+                    stat.value.length > 10 ? "text-xl md:text-2xl" : "text-4xl md:text-6xl"
+                  )}>
+                    {stat.value}
+                  </p>
+                  <p className="text-[10px] md:text-xs uppercase tracking-widest text-muted-foreground font-bold">{stat.label}</p>
                 </div>
               ))}
             </div>
