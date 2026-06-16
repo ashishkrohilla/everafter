@@ -3,8 +3,8 @@ import './globals.css';
 import { Toaster } from "@/components/ui/toaster";
 
 export const metadata: Metadata = {
-  title: 'EverAfter Luxury | Premium Photobooth Experiences',
-  description: 'Enterprise-grade luxury event management and photobooth SaaS platform for weddings, corporate events, and gala celebrations.',
+  title: 'EverAfter Photobooth | Timeless Memories',
+  description: 'Bespoke photobooth experiences and elegant event management for your most precious moments.',
 };
 
 export default function RootLayout({

@@ -35,27 +35,27 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
 
   return (
     <SidebarProvider>
-      <div className="flex h-screen w-full bg-muted/20 overflow-hidden">
-        <Sidebar className="border-r border-border">
-          <SidebarHeader className="p-6">
+      <div className="flex h-screen w-full bg-background overflow-hidden">
+        <Sidebar className="border-r border-border bg-white/50 backdrop-blur-md">
+          <SidebarHeader className="p-8">
             <div className="flex items-center gap-3">
-              <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center text-white font-headline font-bold">E</div>
+              <div className="w-10 h-10 bg-primary rounded-xl flex items-center justify-center text-white font-headline font-bold text-xl shadow-lg shadow-primary/20">E</div>
               <div className="flex flex-col">
-                <span className="font-headline font-bold text-primary">EverAfter</span>
-                <span className="text-[10px] uppercase tracking-widest text-muted-foreground font-light">Dashboard</span>
+                <span className="font-headline font-bold text-primary text-lg">EverAfter</span>
+                <span className="text-[8px] uppercase tracking-[0.3em] text-muted-foreground font-bold">Studio Dashboard</span>
               </div>
             </div>
           </SidebarHeader>
           <SidebarContent>
             <SidebarGroup>
-              <SidebarGroupLabel className="px-6 text-[10px] uppercase tracking-widest text-muted-foreground/60 mb-2">Management</SidebarGroupLabel>
+              <SidebarGroupLabel className="px-8 text-[9px] uppercase tracking-[0.3em] text-primary/60 font-bold mb-4">Management</SidebarGroupLabel>
               <SidebarMenu>
                 {menuItems.map((item) => (
                   <SidebarMenuItem key={item.label}>
-                    <SidebarMenuButton asChild tooltip={item.label} className="px-6 py-6 hover:bg-primary/10 transition-colors">
-                      <Link href={item.href} className="flex items-center gap-3">
-                        <item.icon size={18} className="text-muted-foreground group-hover:text-primary" />
-                        <span className="text-sm font-medium">{item.label}</span>
+                    <SidebarMenuButton asChild tooltip={item.label} className="px-8 py-7 hover:bg-primary/5 transition-colors group">
+                      <Link href={item.href} className="flex items-center gap-4">
+                        <item.icon size={18} className="text-muted-foreground group-hover:text-primary transition-colors" />
+                        <span className="text-sm font-medium text-foreground/80 group-hover:text-primary">{item.label}</span>
                       </Link>
                     </SidebarMenuButton>
                   </SidebarMenuItem>
@@ -64,19 +64,19 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
             </SidebarGroup>
 
             <SidebarGroup className="mt-auto">
-              <SidebarGroupLabel className="px-6 text-[10px] uppercase tracking-widest text-muted-foreground/60 mb-2">System</SidebarGroupLabel>
+              <SidebarGroupLabel className="px-8 text-[9px] uppercase tracking-[0.3em] text-primary/60 font-bold mb-4">System</SidebarGroupLabel>
               <SidebarMenu>
                 <SidebarMenuItem>
-                  <SidebarMenuButton asChild className="px-6 py-6 hover:bg-primary/10 transition-colors">
-                    <Link href="/dashboard/settings" className="flex items-center gap-3">
-                      <Settings size={18} className="text-muted-foreground" />
-                      <span className="text-sm font-medium">Settings</span>
+                  <SidebarMenuButton asChild className="px-8 py-7 hover:bg-primary/5 transition-colors group">
+                    <Link href="/dashboard/settings" className="flex items-center gap-4">
+                      <Settings size={18} className="text-muted-foreground group-hover:text-primary" />
+                      <span className="text-sm font-medium text-foreground/80 group-hover:text-primary">Settings</span>
                     </Link>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
                 <SidebarMenuItem>
-                  <SidebarMenuButton asChild className="px-6 py-6 hover:bg-destructive/10 transition-colors">
-                    <Link href="/" className="flex items-center gap-3 text-destructive">
+                  <SidebarMenuButton asChild className="px-8 py-7 hover:bg-destructive/5 transition-colors group">
+                    <Link href="/" className="flex items-center gap-4 text-destructive/80 hover:text-destructive">
                       <LogOut size={18} />
                       <span className="text-sm font-medium">Logout</span>
                     </Link>
@@ -87,31 +87,31 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
           </SidebarContent>
         </Sidebar>
 
-        <SidebarInset className="flex flex-col w-full overflow-hidden">
-          <header className="h-16 border-b bg-white flex items-center justify-between px-6 shrink-0">
-            <div className="flex items-center gap-4">
-              <SidebarTrigger />
-              <div className="h-4 w-px bg-border hidden md:block" />
-              <h2 className="text-sm font-semibold text-muted-foreground hidden md:block uppercase tracking-widest">Enterprise Platform</h2>
+        <SidebarInset className="flex flex-col w-full overflow-hidden bg-background">
+          <header className="h-20 border-b bg-white/50 backdrop-blur-sm flex items-center justify-between px-8 shrink-0">
+            <div className="flex items-center gap-6">
+              <SidebarTrigger className="text-primary" />
+              <div className="h-6 w-px bg-border hidden md:block" />
+              <h2 className="text-[10px] font-bold text-muted-foreground hidden md:block uppercase tracking-[0.3em]">Curating Timeless Moments</h2>
             </div>
-            <div className="flex items-center gap-4">
-              <Button variant="ghost" size="icon" className="relative">
-                <Bell size={18} className="text-muted-foreground" />
-                <span className="absolute top-2 right-2 w-2 h-2 bg-red-500 rounded-full border-2 border-white"></span>
+            <div className="flex items-center gap-6">
+              <Button variant="ghost" size="icon" className="relative text-primary">
+                <Bell size={20} />
+                <span className="absolute top-3 right-3 w-2 h-2 bg-primary rounded-full border-2 border-white"></span>
               </Button>
-              <div className="flex items-center gap-3 pl-4 border-l">
+              <div className="flex items-center gap-4 pl-6 border-l">
                 <div className="flex flex-col items-end text-right">
                   <span className="text-xs font-bold text-primary">Alexander Luxe</span>
-                  <span className="text-[10px] text-muted-foreground uppercase tracking-tighter">Premium Customer</span>
+                  <span className="text-[8px] text-muted-foreground uppercase tracking-widest font-bold">Premium Curator</span>
                 </div>
-                <div className="w-8 h-8 rounded-full bg-muted flex items-center justify-center overflow-hidden">
-                  <Image src="https://picsum.photos/seed/user/100/100" alt="User" width={32} height={32} />
+                <div className="w-10 h-10 rounded-xl bg-primary/5 flex items-center justify-center overflow-hidden border border-primary/10">
+                  <Image src="https://picsum.photos/seed/user/100/100" alt="User" width={40} height={40} className="object-cover" />
                 </div>
               </div>
             </div>
           </header>
-          <main className="flex-grow overflow-auto p-6 lg:p-10">
-            <div className="max-w-7xl mx-auto space-y-8 animate-in fade-in duration-500">
+          <main className="flex-grow overflow-auto p-8 lg:p-12">
+            <div className="max-w-7xl mx-auto space-y-10 animate-in fade-in duration-500">
               {children}
             </div>
           </main>

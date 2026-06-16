@@ -2,39 +2,39 @@
   "placeholderImages": [
     {
       "id": "hero-bg",
-      "description": "Luxury wedding photobooth setup",
-      "imageUrl": "https://picsum.photos/seed/everafter1/1920/1080",
-      "imageHint": "luxury wedding"
+      "description": "Botanical watercolor floral frame",
+      "imageUrl": "https://picsum.photos/seed/everafter-botanical/1920/1080",
+      "imageHint": "watercolor botanical"
     },
     {
       "id": "service-wedding",
-      "description": "Elegant wedding event",
-      "imageUrl": "https://picsum.photos/seed/everafter2/800/600",
-      "imageHint": "wedding celebration"
+      "description": "Elegant natural wedding",
+      "imageUrl": "https://picsum.photos/seed/everafter-wedding/800/600",
+      "imageHint": "nature wedding"
     },
     {
       "id": "service-corporate",
-      "description": "Sophisticated corporate gala",
-      "imageUrl": "https://picsum.photos/seed/everafter3/800/600",
-      "imageHint": "corporate gala"
+      "description": "Sophisticated garden gala",
+      "imageUrl": "https://picsum.photos/seed/everafter-gala/800/600",
+      "imageHint": "garden event"
     },
     {
       "id": "package-silver",
-      "description": "Silver photobooth setup",
-      "imageUrl": "https://picsum.photos/seed/everafter4/600/400",
-      "imageHint": "photobooth silver"
+      "description": "Minimalist setup",
+      "imageUrl": "https://picsum.photos/seed/everafter-minimal/600/400",
+      "imageHint": "minimalist aesthetic"
     },
     {
       "id": "package-gold",
-      "description": "Gold photobooth setup",
-      "imageUrl": "https://picsum.photos/seed/everafter5/600/400",
-      "imageHint": "photobooth gold"
+      "description": "Botanical gold setup",
+      "imageUrl": "https://picsum.photos/seed/everafter-botanical-gold/600/400",
+      "imageHint": "botanical luxury"
     },
     {
       "id": "package-platinum",
-      "description": "Platinum photobooth setup",
-      "imageUrl": "https://picsum.photos/seed/everafter6/600/400",
-      "imageHint": "photobooth luxury"
+      "description": "Full floral luxury setup",
+      "imageUrl": "https://picsum.photos/seed/everafter-floral/600/400",
+      "imageHint": "floral celebration"
     }
   ]
 }
