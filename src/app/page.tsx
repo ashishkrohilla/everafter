@@ -3,7 +3,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
-import { Heart, Briefcase, Sparkles, Megaphone, ChevronRight, Star, Quote, PenTool, MapPin } from 'lucide-react';
+import { Heart, Briefcase, Sparkles, Megaphone, ChevronRight, Star, Quote, PenTool, MapPin, Mail, Phone } from 'lucide-react';
 import { SERVICES, STATS, REVIEWS, LOCATIONS } from '@/app/lib/mock-data';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 
@@ -212,11 +212,26 @@ export default function LandingPage() {
             </ul>
           </div>
           <div className="space-y-8">
-            <h4 className="text-[10px] font-bold uppercase tracking-[0.3em] text-primary">Journal</h4>
-            <p className="text-sm text-muted-foreground font-light">Subscribe to our seasonal journal.</p>
-            <div className="flex flex-col gap-3">
-              <input type="email" placeholder="Email Address" className="bg-muted px-4 py-3 text-sm italic outline-none rounded-md border border-transparent focus:border-primary/20 transition-colors" />
-              <Button className="bg-primary text-white uppercase tracking-widest text-[10px]">Join</Button>
+            <h4 className="text-[10px] font-bold uppercase tracking-[0.3em] text-primary">Contact Us</h4>
+            <div className="space-y-6">
+              <div className="flex items-start gap-4">
+                <div className="w-8 h-8 rounded-full bg-primary/5 flex items-center justify-center text-primary shrink-0">
+                  <Mail size={14} />
+                </div>
+                <div className="flex flex-col gap-1">
+                  <span className="text-[10px] uppercase tracking-widest text-muted-foreground font-bold">Email</span>
+                  <Link href="mailto:hello@everafter.studio" className="text-sm text-primary hover:underline font-light italic">hello@everafter.studio</Link>
+                </div>
+              </div>
+              <div className="flex items-start gap-4">
+                <div className="w-8 h-8 rounded-full bg-primary/5 flex items-center justify-center text-primary shrink-0">
+                  <Phone size={14} />
+                </div>
+                <div className="flex flex-col gap-1">
+                  <span className="text-[10px] uppercase tracking-widest text-muted-foreground font-bold">Call Us</span>
+                  <Link href="tel:+919876543210" className="text-sm text-primary hover:underline font-light">+91 98765 43210</Link>
+                </div>
+              </div>
             </div>
           </div>
         </div>
