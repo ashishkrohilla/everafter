@@ -50,3 +50,10 @@ export const REVIEWS = [
     image: 'https://picsum.photos/seed/review3/100/100'
   }
 ];
+
+export const LOCATIONS = [
+  { name: 'Mumbai & Navi Mumbai', status: 'active' },
+  { name: 'Delhi NCR', status: 'active' },
+  { name: 'Bangalore', status: 'coming soon' },
+  { name: 'Hyderabad', status: 'coming soon' }
+];

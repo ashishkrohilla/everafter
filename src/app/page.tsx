@@ -3,8 +3,8 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
-import { Heart, Briefcase, Sparkles, Megaphone, ChevronRight, Star, Quote, PenTool } from 'lucide-react';
-import { SERVICES, STATS, REVIEWS } from '@/app/lib/mock-data';
+import { Heart, Briefcase, Sparkles, Megaphone, ChevronRight, Star, Quote, PenTool, MapPin } from 'lucide-react';
+import { SERVICES, STATS, REVIEWS, LOCATIONS } from '@/app/lib/mock-data';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 export default function LandingPage() {
@@ -199,10 +199,16 @@ export default function LandingPage() {
             </ul>
           </div>
           <div className="space-y-8">
-            <h4 className="text-[10px] font-bold uppercase tracking-[0.3em] text-primary">Studio</h4>
+            <h4 className="text-[10px] font-bold uppercase tracking-[0.3em] text-primary flex items-center gap-2">
+              <MapPin size={12} /> Locations
+            </h4>
             <ul className="space-y-4 text-sm text-muted-foreground font-light">
-              <li>Our Philosophy</li>
-              <li>The Curation</li>
+              {LOCATIONS.map((loc, idx) => (
+                <li key={idx} className={`flex items-center gap-2 ${loc.status !== 'active' ? 'opacity-50 italic' : ''}`}>
+                  <div className={`w-1 h-1 rounded-full ${loc.status === 'active' ? 'bg-primary' : 'bg-muted-foreground'}`} />
+                  {loc.name} {loc.status !== 'active' && <span className="text-[8px] uppercase tracking-tighter">— {loc.status}</span>}
+                </li>
+              ))}
             </ul>
           </div>
           <div className="space-y-8">
