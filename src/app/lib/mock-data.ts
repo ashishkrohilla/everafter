@@ -23,7 +23,7 @@ export const SERVICES = [
 
 export const STATS = [
   { label: 'Events Managed', value: '100+' },
-  { label: 'Posted Reviews', value: '500+' },
+  { label: 'Moments Captured', value: '2000+' },
   { label: 'Happy Users', value: '99%' }
 ];
 
