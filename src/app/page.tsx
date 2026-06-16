@@ -3,7 +3,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
-import { Heart, Briefcase, Sparkles, Megaphone, ChevronRight, Star, Quote } from 'lucide-react';
+import { Heart, Briefcase, Sparkles, Megaphone, ChevronRight, Star, Quote, PenTool } from 'lucide-react';
 import { SERVICES, STATS, REVIEWS } from '@/app/lib/mock-data';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 
@@ -62,8 +62,8 @@ export default function LandingPage() {
                 Preserving the organic beauty of your celebrations through refined technology and botanical aesthetics.
               </p>
               <div className="flex flex-wrap gap-4 pt-4">
-                <Button size="lg" className="bg-primary text-white hover:bg-accent px-10 h-14 text-base font-semibold shadow-lg shadow-primary/20">
-                  Begin Your Journey
+                <Button size="lg" asChild className="bg-primary text-white hover:bg-accent px-10 h-14 text-base font-semibold shadow-lg shadow-primary/20">
+                  <Link href="/register">Begin Your Journey</Link>
                 </Button>
                 <Button size="lg" variant="outline" className="border-primary text-primary hover:bg-primary/5 px-10 h-14 text-base">
                   View Experiences
@@ -76,7 +76,7 @@ export default function LandingPage() {
         {/* Stats Section */}
         <section className="py-20 bg-white/40 border-y">
           <div className="container mx-auto px-6">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-12 max-w-4xl mx-auto">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-12 max-w-5xl mx-auto">
               {STATS.map((stat, idx) => (
                 <div key={idx} className="text-center space-y-2">
                   <p className="text-5xl md:text-6xl font-headline font-bold text-primary">{stat.value}</p>
@@ -140,7 +140,7 @@ export default function LandingPage() {
                       </p>
                     </div>
                     <div className="mt-auto pt-6 border-t flex items-center gap-4">
-                      <div className="w-12 h-12 rounded-full overflow-hidden bg-muted flex-shrink-0 relative">
+                      <div className="w-12 h-12 rounded-full overflow-hidden bg-muted flex-shrink-0 relative border border-primary/10">
                         {review.image && (
                           <Image src={review.image} alt={review.name} fill className="object-cover" />
                         )}
@@ -155,6 +155,30 @@ export default function LandingPage() {
               ))}
             </div>
           </div>
+        </section>
+
+        {/* Write Your Own Story Section */}
+        <section className="py-32 bg-white relative overflow-hidden">
+          <div className="container mx-auto px-6 text-center space-y-8 relative z-10">
+            <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center text-primary mx-auto mb-4">
+              <PenTool size={28} />
+            </div>
+            <h2 className="text-4xl md:text-6xl font-headline">Write Your Own Story</h2>
+            <p className="text-lg text-muted-foreground font-light italic max-w-2xl mx-auto">
+              Every celebration is a unique narrative waiting to be told. Let us help you curate the magic of your next chapter with organic elegance.
+            </p>
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
+              <Button asChild size="lg" className="bg-primary hover:bg-accent text-white px-12 h-14 text-lg font-semibold shadow-xl shadow-primary/10">
+                <Link href="/register">Begin Your Narrative</Link>
+              </Button>
+              <Button variant="ghost" className="text-primary gap-2 font-medium">
+                Contact Concierge <ChevronRight size={18} />
+              </Button>
+            </div>
+          </div>
+          {/* Decorative Elements */}
+          <div className="absolute top-0 right-0 w-96 h-96 bg-primary/5 rounded-full -translate-y-1/2 translate-x-1/2 blur-3xl opacity-50" />
+          <div className="absolute bottom-0 left-0 w-96 h-96 bg-primary/5 rounded-full translate-y-1/2 -translate-x-1/2 blur-3xl opacity-50" />
         </section>
       </main>
 
@@ -189,7 +213,7 @@ export default function LandingPage() {
             <h4 className="text-[10px] font-bold uppercase tracking-[0.3em] text-primary">Journal</h4>
             <p className="text-sm text-muted-foreground font-light">Subscribe to our seasonal journal.</p>
             <div className="flex flex-col gap-3">
-              <input type="email" placeholder="Email Address" className="bg-muted px-4 py-3 text-sm italic outline-none rounded-md" />
+              <input type="email" placeholder="Email Address" className="bg-muted px-4 py-3 text-sm italic outline-none rounded-md border border-transparent focus:border-primary/20 transition-colors" />
               <Button className="bg-primary text-white uppercase tracking-widest text-[10px]">Join</Button>
             </div>
           </div>
