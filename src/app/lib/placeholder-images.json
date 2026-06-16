@@ -1,0 +1,40 @@
+{
+  "placeholderImages": [
+    {
+      "id": "hero-bg",
+      "description": "Luxury wedding photobooth setup",
+      "imageUrl": "https://picsum.photos/seed/everafter1/1920/1080",
+      "imageHint": "luxury wedding"
+    },
+    {
+      "id": "service-wedding",
+      "description": "Elegant wedding event",
+      "imageUrl": "https://picsum.photos/seed/everafter2/800/600",
+      "imageHint": "wedding celebration"
+    },
+    {
+      "id": "service-corporate",
+      "description": "Sophisticated corporate gala",
+      "imageUrl": "https://picsum.photos/seed/everafter3/800/600",
+      "imageHint": "corporate gala"
+    },
+    {
+      "id": "package-silver",
+      "description": "Silver photobooth setup",
+      "imageUrl": "https://picsum.photos/seed/everafter4/600/400",
+      "imageHint": "photobooth silver"
+    },
+    {
+      "id": "package-gold",
+      "description": "Gold photobooth setup",
+      "imageUrl": "https://picsum.photos/seed/everafter5/600/400",
+      "imageHint": "photobooth gold"
+    },
+    {
+      "id": "package-platinum",
+      "description": "Platinum photobooth setup",
+      "imageUrl": "https://picsum.photos/seed/everafter6/600/400",
+      "imageHint": "photobooth luxury"
+    }
+  ]
+}
