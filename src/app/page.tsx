@@ -6,7 +6,6 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Heart, Briefcase, Sparkles, Megaphone, ChevronRight, Star, Quote } from 'lucide-react';
 import { SERVICES, STATS, REVIEWS } from '@/app/lib/mock-data';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
-import { cn } from '@/lib/utils';
 
 export default function LandingPage() {
   const heroImg = PlaceHolderImages.find(img => img.id === 'hero-bg');
@@ -14,7 +13,7 @@ export default function LandingPage() {
   return (
     <div className="flex flex-col min-h-screen bg-background">
       {/* Navigation */}
-      <header className="fixed top-0 w-full z-50 glass-card">
+      <header className="fixed top-0 w-full z-50 bg-white/70 backdrop-blur-md border-b border-white/20">
         <div className="container mx-auto px-6 h-20 flex items-center justify-between">
           <div className="flex items-center gap-2">
             <span className="text-2xl font-headline font-bold text-primary">EverAfter</span>
@@ -22,8 +21,7 @@ export default function LandingPage() {
           </div>
           <nav className="hidden md:flex items-center gap-8">
             <Link href="#services" className="text-sm font-medium hover:text-primary transition-colors">Services</Link>
-            <Link href="#reviews" className="text-sm font-medium hover:text-primary transition-colors">Reviews</Link>
-            <Link href="#gallery" className="text-sm font-medium hover:text-primary transition-colors">Gallery</Link>
+            <Link href="#reviews" className="text-sm font-medium hover:text-primary transition-colors">Kind Words</Link>
           </nav>
           <div className="flex items-center gap-4">
             <Button variant="ghost" asChild>
@@ -38,32 +36,32 @@ export default function LandingPage() {
 
       <main className="flex-grow pt-20">
         {/* Hero Section */}
-        <section className="relative h-[90vh] flex items-center overflow-hidden bg-background">
-          <div className="absolute inset-0 z-0 opacity-20">
+        <section className="relative h-[85vh] flex items-center overflow-hidden">
+          <div className="absolute inset-0 z-0">
             {heroImg?.imageUrl ? (
               <Image
                 src={heroImg.imageUrl}
-                alt="Botanical Background"
+                alt="EverAfter Botanical"
                 fill
-                className="object-cover"
+                className="object-cover opacity-30"
                 priority
-                data-ai-hint="botanical watercolor"
+                data-ai-hint="watercolor botanical"
               />
             ) : null}
           </div>
-          <div className="container mx-auto px-6 relative z-10 text-foreground">
-            <div className="max-w-3xl space-y-6">
-              <div className="inline-block px-4 py-1 rounded-full bg-primary/10 text-primary text-[10px] uppercase tracking-[0.3em] font-bold mb-4">
-                The New Standard of Celebration
+          <div className="container mx-auto px-6 relative z-10">
+            <div className="max-w-3xl space-y-8">
+              <div className="inline-block px-4 py-1 rounded-full bg-primary/10 text-primary text-[10px] uppercase tracking-[0.3em] font-bold">
+                Timeless Moments Captured Naturally
               </div>
-              <h1 className="text-6xl md:text-8xl font-headline leading-tight animate-in fade-in slide-in-from-bottom-8 duration-700">
-                Everafter <br />
-                <span className="italic text-primary">Photo Booth</span>
+              <h1 className="text-6xl md:text-8xl font-headline leading-tight">
+                EverAfter <br />
+                <span className="italic text-primary">Photobooth</span>
               </h1>
-              <p className="text-lg md:text-xl font-light text-muted-foreground max-w-xl animate-in fade-in slide-in-from-bottom-8 duration-1000 delay-200">
-                Capturing the organic beauty of your most cherished moments. Our bespoke photobooth experiences blend botanical aesthetics with high-fidelity technology.
+              <p className="text-lg md:text-xl font-light text-muted-foreground max-w-xl italic">
+                Preserving the organic beauty of your celebrations through refined technology and botanical aesthetics.
               </p>
-              <div className="flex flex-wrap gap-4 pt-4 animate-in fade-in slide-in-from-bottom-8 duration-1000 delay-500">
+              <div className="flex flex-wrap gap-4 pt-4">
                 <Button size="lg" className="bg-primary text-white hover:bg-accent px-10 h-14 text-base font-semibold shadow-lg shadow-primary/20">
                   Begin Your Journey
                 </Button>
@@ -76,15 +74,13 @@ export default function LandingPage() {
         </section>
 
         {/* Stats Section */}
-        <section className="py-24 border-y bg-white/50 backdrop-blur-sm">
+        <section className="py-20 bg-white/40 border-y">
           <div className="container mx-auto px-6">
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-12 max-w-5xl mx-auto">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-12 max-w-4xl mx-auto">
               {STATS.map((stat, idx) => (
-                <div key={idx} className="text-center space-y-2 flex flex-col justify-center min-h-[120px]">
-                  <p className="text-4xl md:text-6xl font-headline font-bold text-primary/80 leading-tight">
-                    {stat.value}
-                  </p>
-                  <p className="text-[10px] md:text-xs uppercase tracking-widest text-muted-foreground font-bold">{stat.label}</p>
+                <div key={idx} className="text-center space-y-2">
+                  <p className="text-5xl md:text-6xl font-headline font-bold text-primary">{stat.value}</p>
+                  <p className="text-[10px] uppercase tracking-widest text-muted-foreground font-bold">{stat.label}</p>
                 </div>
               ))}
             </div>
@@ -92,18 +88,18 @@ export default function LandingPage() {
         </section>
 
         {/* Services Section */}
-        <section id="services" className="py-32 bg-background">
+        <section id="services" className="py-32">
           <div className="container mx-auto px-6">
             <div className="text-center max-w-2xl mx-auto mb-20 space-y-4">
-              <h2 className="text-4xl md:text-6xl font-headline">Bespoke Celebrations</h2>
-              <p className="text-muted-foreground font-light text-lg italic">"A curated collection of experiences for every milestone."</p>
+              <h2 className="text-4xl md:text-6xl font-headline">Bespoke Curation</h2>
+              <p className="text-muted-foreground font-light italic">A tailored collection of experiences for every milestone.</p>
             </div>
             <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
               {SERVICES.map((service, idx) => {
                 const IconMap: any = { Heart, Briefcase, Sparkles, Megaphone };
                 const Icon = IconMap[service.icon] || Heart;
                 return (
-                  <Card key={idx} className="border-none shadow-sm bg-white hover:shadow-xl hover:-translate-y-1 transition-all group">
+                  <Card key={idx} className="border-none shadow-sm hover:shadow-xl transition-all group botanical-glow">
                     <CardContent className="p-10 space-y-6">
                       <div className="w-14 h-14 rounded-2xl bg-primary/5 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-all">
                         <Icon size={28} />
@@ -121,16 +117,16 @@ export default function LandingPage() {
           </div>
         </section>
 
-        {/* Reviews Section (Replacing Packages) */}
+        {/* Kind Words (Reviews) Section */}
         <section id="reviews" className="py-32 bg-primary/5">
           <div className="container mx-auto px-6">
             <div className="text-center max-w-2xl mx-auto mb-20 space-y-4">
               <h2 className="text-4xl md:text-6xl font-headline italic">Kind Words</h2>
-              <p className="text-muted-foreground font-light">The stories behind the memories we've captured.</p>
+              <p className="text-muted-foreground font-light">The stories behind the memories we've preserved.</p>
             </div>
             <div className="grid lg:grid-cols-3 gap-10">
               {REVIEWS.map((review, idx) => (
-                <Card key={idx} className="border-none shadow-lg bg-white overflow-hidden group hover:-translate-y-1 transition-all duration-300">
+                <Card key={idx} className="border-none shadow-lg bg-white overflow-hidden hover:-translate-y-1 transition-transform">
                   <CardContent className="p-10 space-y-6 flex flex-col h-full">
                     <div className="flex items-center gap-1 text-primary">
                       {Array.from({ length: review.rating }).map((_, i) => (
@@ -144,8 +140,10 @@ export default function LandingPage() {
                       </p>
                     </div>
                     <div className="mt-auto pt-6 border-t flex items-center gap-4">
-                      <div className="w-12 h-12 rounded-full overflow-hidden bg-muted flex-shrink-0">
-                        <Image src={review.image} alt={review.name} width={48} height={48} className="object-cover" />
+                      <div className="w-12 h-12 rounded-full overflow-hidden bg-muted flex-shrink-0 relative">
+                        {review.image && (
+                          <Image src={review.image} alt={review.name} fill className="object-cover" />
+                        )}
                       </div>
                       <div className="flex flex-col">
                         <span className="font-headline font-bold text-primary">{review.name}</span>
@@ -156,16 +154,10 @@ export default function LandingPage() {
                 </Card>
               ))}
             </div>
-            <div className="mt-16 text-center">
-              <Button size="lg" className="bg-primary text-white hover:bg-accent px-10" asChild>
-                <Link href="/register">Write Your Own Story</Link>
-              </Button>
-            </div>
           </div>
         </section>
       </main>
 
-      {/* Footer */}
       <footer className="bg-white border-t py-24">
         <div className="container mx-auto px-6 grid md:grid-cols-4 gap-16">
           <div className="space-y-8">
@@ -174,42 +166,36 @@ export default function LandingPage() {
               <span className="text-[10px] uppercase tracking-[0.3em] font-light text-muted-foreground mt-2">Photobooth</span>
             </div>
             <p className="text-sm text-muted-foreground leading-relaxed font-light italic">
-              "We don't just take photos; we preserve the soul of your celebration with organic elegance."
+              Preserving the soul of your celebration with organic elegance and refined technology.
             </p>
           </div>
           <div className="space-y-8">
-            <h4 className="text-[10px] font-bold uppercase tracking-[0.3em] text-primary">The Experience</h4>
+            <h4 className="text-[10px] font-bold uppercase tracking-[0.3em] text-primary">Experience</h4>
             <ul className="space-y-4 text-sm text-muted-foreground font-light">
-              <li><Link href="#" className="hover:text-primary transition-colors">Botanical Frames</Link></li>
-              <li><Link href="#" className="hover:text-primary transition-colors">Watercolor Filters</Link></li>
-              <li><Link href="#" className="hover:text-primary transition-colors">Bespoke Props</Link></li>
-              <li><Link href="#" className="hover:text-primary transition-colors">Live Curation</Link></li>
+              <li>Botanical Frames</li>
+              <li>Watercolor Filters</li>
+              <li>Bespoke Props</li>
             </ul>
           </div>
           <div className="space-y-8">
-            <h4 className="text-[10px] font-bold uppercase tracking-[0.3em] text-primary">Our Home</h4>
+            <h4 className="text-[10px] font-bold uppercase tracking-[0.3em] text-primary">Studio</h4>
             <ul className="space-y-4 text-sm text-muted-foreground font-light">
-              <li><Link href="#" className="hover:text-primary transition-colors">Our Philosophy</Link></li>
-              <li><Link href="#" className="hover:text-primary transition-colors">Galleried Works</Link></li>
-              <li><Link href="#" className="hover:text-primary transition-colors">The Studio</Link></li>
-              <li><Link href="#" className="hover:text-primary transition-colors">Concierge</Link></li>
+              <li>Our Philosophy</li>
+              <li>The Curation</li>
+              <li>Contact Concierge</li>
             </ul>
           </div>
           <div className="space-y-8">
             <h4 className="text-[10px] font-bold uppercase tracking-[0.3em] text-primary">Journal</h4>
-            <p className="text-sm text-muted-foreground font-light">Sign up for our seasonal journal of inspiration.</p>
+            <p className="text-sm text-muted-foreground font-light">Subscribe to our seasonal journal.</p>
             <div className="flex flex-col gap-3">
-              <input type="email" placeholder="Your Email" className="bg-background border-none px-4 py-3 text-sm w-full focus:ring-1 focus:ring-primary outline-none italic" />
-              <Button className="bg-primary text-white w-full uppercase tracking-widest text-[10px]">Subscribe</Button>
+              <input type="email" placeholder="Email Address" className="bg-muted px-4 py-3 text-sm italic outline-none rounded-md" />
+              <Button className="bg-primary text-white uppercase tracking-widest text-[10px]">Join</Button>
             </div>
           </div>
         </div>
-        <div className="container mx-auto px-6 mt-24 pt-10 border-t flex flex-col md:flex-row justify-between items-center gap-6 text-[10px] text-muted-foreground uppercase tracking-[0.2em] font-bold">
-          <p>© 2024 EverAfter Photobooth. All Rights Reserved.</p>
-          <div className="flex gap-12">
-            <Link href="#" className="hover:text-primary">Privacy</Link>
-            <Link href="#" className="hover:text-primary">Terms</Link>
-          </div>
+        <div className="container mx-auto px-6 mt-24 pt-10 border-t text-[10px] text-muted-foreground uppercase tracking-[0.2em] font-bold text-center">
+          © 2024 EverAfter Photobooth. All Rights Reserved.
         </div>
       </footer>
     </div>

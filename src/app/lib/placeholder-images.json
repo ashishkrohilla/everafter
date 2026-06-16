@@ -2,39 +2,27 @@
   "placeholderImages": [
     {
       "id": "hero-bg",
-      "description": "Botanical watercolor floral frame",
+      "description": "EverAfter Botanical watercolor floral frame",
       "imageUrl": "https://picsum.photos/seed/everafter-botanical/1920/1080",
       "imageHint": "watercolor botanical"
     },
     {
-      "id": "service-wedding",
-      "description": "Elegant natural wedding",
-      "imageUrl": "https://picsum.photos/seed/everafter-wedding/800/600",
-      "imageHint": "nature wedding"
-    },
-    {
-      "id": "service-corporate",
-      "description": "Sophisticated garden gala",
-      "imageUrl": "https://picsum.photos/seed/everafter-gala/800/600",
-      "imageHint": "garden event"
-    },
-    {
       "id": "package-silver",
-      "description": "Minimalist setup",
-      "imageUrl": "https://picsum.photos/seed/everafter-minimal/600/400",
-      "imageHint": "minimalist aesthetic"
+      "description": "Minimalist aesthetic",
+      "imageUrl": "https://picsum.photos/seed/everafter-silver/800/600",
+      "imageHint": "minimalist nature"
     },
     {
       "id": "package-gold",
-      "description": "Botanical gold setup",
-      "imageUrl": "https://picsum.photos/seed/everafter-botanical-gold/600/400",
+      "description": "Botanical luxury",
+      "imageUrl": "https://picsum.photos/seed/everafter-gold/800/600",
       "imageHint": "botanical luxury"
     },
     {
       "id": "package-platinum",
-      "description": "Full floral luxury setup",
-      "imageUrl": "https://picsum.photos/seed/everafter-floral/600/400",
-      "imageHint": "floral celebration"
+      "description": "Floral celebration",
+      "imageUrl": "https://picsum.photos/seed/everafter-platinum/800/600",
+      "imageHint": "floral gala"
     }
   ]
 }
