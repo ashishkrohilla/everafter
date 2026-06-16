@@ -220,7 +220,7 @@ export default function LandingPage() {
                 </div>
                 <div className="flex flex-col gap-1">
                   <span className="text-[10px] uppercase tracking-widest text-muted-foreground font-bold">Email</span>
-                  <Link href="mailto:hello@everafter.studio" className="text-sm text-primary hover:underline font-light italic">hello@everafter.studio</Link>
+                  <Link href="mailto:everaftermumbai@gmail.com" className="text-sm text-primary hover:underline font-light italic">everaftermumbai@gmail.com</Link>
                 </div>
               </div>
               <div className="flex items-start gap-4">
@@ -229,7 +229,7 @@ export default function LandingPage() {
                 </div>
                 <div className="flex flex-col gap-1">
                   <span className="text-[10px] uppercase tracking-widest text-muted-foreground font-bold">Call Us</span>
-                  <Link href="tel:+919876543210" className="text-sm text-primary hover:underline font-light">+91 98765 43210</Link>
+                  <Link href="tel:+919321299060" className="text-sm text-primary hover:underline font-light">+91 93212 99060</Link>
                 </div>
               </div>
             </div>
