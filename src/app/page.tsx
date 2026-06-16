@@ -3,7 +3,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
-import { Heart, Briefcase, Sparkles, Megaphone, ChevronRight, Star, Calendar, MapPin, CheckCircle2 } from 'lucide-react';
+import { Heart, Briefcase, Sparkles, Megaphone, ChevronRight, CheckCircle2 } from 'lucide-react';
 import { SERVICES, STATS, PACKAGES } from '@/app/lib/mock-data';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 
@@ -40,14 +40,18 @@ export default function LandingPage() {
         {/* Hero Section */}
         <section className="relative h-[85vh] flex items-center overflow-hidden">
           <div className="absolute inset-0 z-0">
-            <Image
-              src={heroImg?.imageUrl || ''}
-              alt="Luxury Event"
-              fill
-              className="object-cover brightness-50"
-              priority
-              data-ai-hint="luxury wedding"
-            />
+            {heroImg?.imageUrl ? (
+              <Image
+                src={heroImg.imageUrl}
+                alt="Luxury Event"
+                fill
+                className="object-cover brightness-50"
+                priority
+                data-ai-hint="luxury wedding"
+              />
+            ) : (
+              <div className="w-full h-full bg-muted animate-pulse" />
+            )}
           </div>
           <div className="container mx-auto px-6 relative z-10 text-white">
             <div className="max-w-3xl space-y-6">
