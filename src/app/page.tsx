@@ -187,7 +187,7 @@ export default function LandingPage() {
               <span className="text-[10px] uppercase tracking-[0.3em] font-light text-muted-foreground mt-2">Photobooth</span>
             </div>
             <p className="text-sm text-muted-foreground leading-relaxed font-light italic">
-              Preserving the soul of your celebration with organic elegance and refined technology.
+              Preserve the moment.
             </p>
           </div>
           <div className="space-y-8">

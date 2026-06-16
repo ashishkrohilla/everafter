@@ -52,5 +52,6 @@ export const REVIEWS = [
 ];
 
 export const LOCATIONS = [
-  { name: 'Mumbai & Navi Mumbai', status: 'active' }
+  { name: 'Mumbai', status: 'active' },
+  { name: 'Navi Mumbai', status: 'active' }
 ];
