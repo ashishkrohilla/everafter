@@ -1,0 +1,12 @@
+[
+  {
+    "id": "loc-1",
+    "name": "Mumbai",
+    "status": "active"
+  },
+  {
+    "id": "loc-2",
+    "name": "Navi Mumbai",
+    "status": "active"
+  }
+]

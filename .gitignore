@@ -43,3 +43,10 @@ next-env.d.ts
 # firebase
 firebase-debug.log
 firestore-debug.log
+
+# debug and logs
+err.txt
+out.txt
+
+# vscode
+.vscode/

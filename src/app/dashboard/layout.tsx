@@ -14,23 +14,57 @@ import {
   Sparkles,
   MapPin,
   ClipboardList,
-  Bell
+  Bell,
+  Image as ImageIcon
 } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
+import { createClient } from '@/lib/supabase/server';
 
-export default function DashboardLayout({ children }: { children: React.ReactNode }) {
+export default async function DashboardLayout({ children }: { children: React.ReactNode }) {
+  const supabase = await createClient();
+  const { data: { user } } = await supabase.auth.getUser();
+
+  const isAdmin = user?.email === 'everaftermumbai@gmail.com';
+
+  if (!isAdmin) {
+    return (
+      <div className="min-h-screen bg-background p-8 lg:p-12 overflow-auto">
+        <div className="max-w-3xl mx-auto animate-in fade-in duration-500">
+          {children}
+        </div>
+      </div>
+    );
+  }
+
+  let profileName = 'Alexander Luxe';
+  let profileRole = 'Premium Curator';
+  let profileImage = 'https://picsum.photos/seed/user/100/100';
+
+  if (user) {
+    if (isAdmin) {
+      profileName = 'EverAfter Mumbai';
+      profileRole = 'Admin Curator';
+      profileImage = 'https://picsum.photos/seed/admin/100/100';
+    } else {
+      const { data: profile } = await supabase
+        .from('profiles')
+        .select('full_name')
+        .eq('id', user.id)
+        .single();
+      profileName = profile?.full_name || user.email?.split('@')[0] || 'Client';
+      profileRole = '';
+      profileImage = `https://picsum.photos/seed/${user.id}/100/100`;
+    }
+  }
+
   const menuItems = [
-    { icon: LayoutDashboard, label: 'Overview', href: '/dashboard' },
+    { icon: LayoutDashboard, label: 'Overview', href: isAdmin ? '/dashboard' : '/' },
     { icon: Calendar, label: 'Bookings', href: '/dashboard/bookings' },
-    { icon: Sparkles, label: 'AI Package Architect', href: '/dashboard/ai-architect' },
-    { icon: Camera, label: 'Photo Studio', href: '/dashboard/photo-studio' },
-    { icon: FileText, label: 'Quotations', href: '/dashboard/quotations' },
-    { icon: CreditCard, label: 'Payments', href: '/dashboard/payments' },
+    ...(isAdmin ? [{ icon: ImageIcon, label: 'Manage Gallery', href: '/dashboard/gallery' }] : []),
     { icon: MessageSquare, label: 'Reviews', href: '/dashboard/reviews' },
-    { icon: MapPin, label: 'Locations', href: '/dashboard/locations' },
-    { icon: ClipboardList, label: 'Audit Log', href: '/dashboard/audit-log' },
+    ...(isAdmin ? [{ icon: MapPin, label: 'Locations', href: '/dashboard/locations' }] : []),
   ];
 
   return (
@@ -39,10 +73,12 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
         <Sidebar className="border-r border-border bg-white/50 backdrop-blur-md">
           <SidebarHeader className="p-8">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 bg-primary rounded-xl flex items-center justify-center text-white font-headline font-bold text-xl shadow-lg shadow-primary/20">E</div>
+              <div className="w-10 h-10 relative flex-shrink-0">
+                <Image src="/logo.png" alt="Everafter Logo" fill className="object-contain" priority />
+              </div>
               <div className="flex flex-col">
                 <span className="font-headline font-bold text-primary text-lg">EverAfter</span>
-                <span className="text-[8px] uppercase tracking-[0.3em] text-muted-foreground font-bold">Studio Dashboard</span>
+                <span className="text-[8px] uppercase tracking-[0.3em] text-muted-foreground font-bold">Photobooth</span>
               </div>
             </div>
           </SidebarHeader>
@@ -62,18 +98,10 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
                 ))}
               </SidebarMenu>
             </SidebarGroup>
-
+ 
             <SidebarGroup className="mt-auto">
               <SidebarGroupLabel className="px-8 text-[9px] uppercase tracking-[0.3em] text-primary/60 font-bold mb-4">System</SidebarGroupLabel>
               <SidebarMenu>
-                <SidebarMenuItem>
-                  <SidebarMenuButton asChild className="px-8 py-7 hover:bg-primary/5 transition-colors group">
-                    <Link href="/dashboard/settings" className="flex items-center gap-4">
-                      <Settings size={18} className="text-muted-foreground group-hover:text-primary" />
-                      <span className="text-sm font-medium text-foreground/80 group-hover:text-primary">Settings</span>
-                    </Link>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
                 <SidebarMenuItem>
                   <SidebarMenuButton asChild className="px-8 py-7 hover:bg-destructive/5 transition-colors group">
                     <Link href="/" className="flex items-center gap-4 text-destructive/80 hover:text-destructive">
@@ -86,7 +114,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
             </SidebarGroup>
           </SidebarContent>
         </Sidebar>
-
+ 
         <SidebarInset className="flex flex-col w-full overflow-hidden bg-background">
           <header className="h-20 border-b bg-white/50 backdrop-blur-sm flex items-center justify-between px-8 shrink-0">
             <div className="flex items-center gap-6">
@@ -95,17 +123,15 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
               <h2 className="text-[10px] font-bold text-muted-foreground hidden md:block uppercase tracking-[0.3em]">Curating Timeless Moments</h2>
             </div>
             <div className="flex items-center gap-6">
-              <Button variant="ghost" size="icon" className="relative text-primary">
-                <Bell size={20} />
-                <span className="absolute top-3 right-3 w-2 h-2 bg-primary rounded-full border-2 border-white"></span>
-              </Button>
-              <div className="flex items-center gap-4 pl-6 border-l">
+              <div className="flex items-center gap-4">
                 <div className="flex flex-col items-end text-right">
-                  <span className="text-xs font-bold text-primary">Alexander Luxe</span>
-                  <span className="text-[8px] text-muted-foreground uppercase tracking-widest font-bold">Premium Curator</span>
+                  <span className="text-xs font-bold text-primary">{profileName}</span>
+                  {profileRole && (
+                    <span className="text-[8px] text-muted-foreground uppercase tracking-widest font-bold">{profileRole}</span>
+                  )}
                 </div>
-                <div className="w-10 h-10 rounded-xl bg-primary/5 flex items-center justify-center overflow-hidden border border-primary/10">
-                  <Image src="https://picsum.photos/seed/user/100/100" alt="User" width={40} height={40} className="object-cover" />
+                <div className="w-10 h-10 rounded-xl bg-primary/5 flex items-center justify-center overflow-hidden border border-primary/10 relative">
+                  <Image src={profileImage} alt={profileName} fill className="object-cover" />
                 </div>
               </div>
             </div>

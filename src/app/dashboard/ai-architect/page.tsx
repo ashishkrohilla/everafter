@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Sparkles, Loader2, CheckCircle2, TrendingUp, DollarSign, Info } from 'lucide-react';
+import { Sparkles, Loader2, CheckCircle2, TrendingUp, IndianRupee, Info } from 'lucide-react';
 import { recommendPhotoboothPackage, type RecommendPhotoboothPackageOutput } from '@/ai/flows/ai-package-recommendation';
 import { useToast } from '@/hooks/use-toast';
 
@@ -89,9 +89,9 @@ export default function AIPackageArchitect() {
                 </div>
 
                 <div className="space-y-2">
-                  <Label className="text-[10px] uppercase tracking-widest text-muted-foreground">Budget Cap ($)</Label>
+                  <Label className="text-[10px] uppercase tracking-widest text-muted-foreground">Budget Cap (₹)</Label>
                   <div className="relative">
-                    <DollarSign className="absolute left-3 top-3 text-muted-foreground" size={18} />
+                    <IndianRupee className="absolute left-3 top-3 text-muted-foreground" size={18} />
                     <Input name="budget" type="number" placeholder="Maximum allocation" required className="pl-10 h-11 bg-muted/20 border-none" />
                   </div>
                 </div>
@@ -165,7 +165,7 @@ export default function AIPackageArchitect() {
                           <p className="text-xs uppercase tracking-widest font-bold text-muted-foreground">Strategic Selection</p>
                         </div>
                         <div className="text-3xl font-headline font-bold text-primary">
-                          <span className="text-sm align-top mr-1">$</span>
+                          <span className="text-sm align-top mr-1">₹</span>
                           {rec.priceEstimate}
                         </div>
                       </div>

@@ -55,12 +55,12 @@ const aiPhotoEnhancementFlow = ai.defineFlow(
   async (input) => {
     const { media } = await aiPhotoEnhancementPrompt(input);
 
-    if (!media || media.length === 0 || !media[0].url) {
+    if (!media || !media.url) {
       throw new Error('Failed to generate enhanced image.');
     }
 
     return {
-      enhancedPhotoDataUri: media[0].url,
+      enhancedPhotoDataUri: media.url,
     };
   }
 );

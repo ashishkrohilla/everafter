@@ -2,9 +2,9 @@
   "placeholderImages": [
     {
       "id": "hero-bg",
-      "description": "EverAfter Botanical watercolor floral frame",
-      "imageUrl": "https://picsum.photos/seed/everafter-botanical/1920/1080",
-      "imageHint": "watercolor botanical"
+      "description": "EverAfter Retro Photo Booth strip",
+      "imageUrl": "/photo-strip.jpg",
+      "imageHint": "retro photo booth strip"
     },
     {
       "id": "package-silver",

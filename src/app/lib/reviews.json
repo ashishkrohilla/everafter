@@ -1,0 +1,26 @@
+[
+  {
+    "id": "rev-1",
+    "name": "Ananya Deshmukh",
+    "role": "Bride",
+    "comment": "The botanical setup was breathtaking. It felt like a piece of art in our wedding hall. The photo quality is simply unmatched.",
+    "rating": 5,
+    "image": "https://picsum.photos/seed/review1/100/100"
+  },
+  {
+    "id": "rev-2",
+    "name": "Vikram Singh",
+    "role": "Corporate Planner",
+    "comment": "Exceptional service and the AI enhancement made every photo look professional. A huge hit at our annual gala.",
+    "rating": 5,
+    "image": "https://picsum.photos/seed/review2/100/100"
+  },
+  {
+    "id": "rev-3",
+    "name": "Ishaan Malhotra",
+    "role": "Birthday Host",
+    "comment": "EverAfter made my daughter's 16th birthday unforgettable. The digital gallery was available instantly and the props were top-tier.",
+    "rating": 5,
+    "image": "https://picsum.photos/seed/review3/100/100"
+  }
+]

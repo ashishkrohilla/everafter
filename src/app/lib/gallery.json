@@ -1,0 +1,88 @@
+{
+  "experiences": [
+    {
+      "id": "exp-1",
+      "url": "https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=800&auto=format&fit=crop",
+      "type": "photo",
+      "caption": "Grand botanical wedding entrance capture.",
+      "created_at": "2026-06-18T12:00:00Z"
+    },
+    {
+      "id": "exp-2",
+      "url": "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?q=80&w=800&auto=format&fit=crop",
+      "type": "photo",
+      "caption": "Elegant corporate banquet green backdrop.",
+      "created_at": "2026-06-18T12:01:00Z"
+    },
+    {
+      "id": "exp-3",
+      "url": "/video-bg.mp4",
+      "type": "video",
+      "caption": "Live interactive photobooth capture.",
+      "created_at": "2026-06-18T12:02:00Z"
+    }
+  ],
+  "services": {
+    "Wedding Experiences": [
+      {
+        "id": "wed-1",
+        "url": "https://images.unsplash.com/photo-1519225495810-7517c2965a7d?q=80&w=800&auto=format&fit=crop",
+        "type": "photo",
+        "caption": "Custom rustic floral photobooth setup.",
+        "created_at": "2026-06-18T12:03:00Z"
+      },
+      {
+        "id": "wed-2",
+        "url": "https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?q=80&w=800&auto=format&fit=crop",
+        "type": "photo",
+        "caption": "Stunning greenhouse rose garden backdrop.",
+        "created_at": "2026-06-18T12:04:00Z"
+      }
+    ],
+    "Corporate Galas": [
+      {
+        "id": "corp-1",
+        "url": "https://images.unsplash.com/photo-1511578314322-379afb476865?q=80&w=800&auto=format&fit=crop",
+        "type": "photo",
+        "caption": "Premium brand activation booth with logo overlay.",
+        "created_at": "2026-06-18T12:05:00Z"
+      }
+    ],
+    "Milestone Events": [
+      {
+        "id": "mile-1",
+        "url": "https://images.unsplash.com/photo-1530103862676-de8c9debad1d?q=80&w=800&auto=format&fit=crop",
+        "type": "photo",
+        "caption": "Chic floral birthday lounge setup.",
+        "created_at": "2026-06-18T12:06:00Z"
+      }
+    ],
+    "Brand Activations": [
+      {
+        "id": "brand-1",
+        "url": "https://images.unsplash.com/photo-1505232458627-5ec900597f72?q=80&w=800&auto=format&fit=crop",
+        "type": "photo",
+        "caption": "Interactive branding photobooth sharing console.",
+        "created_at": "2026-06-18T12:07:00Z"
+      }
+    ],
+    "College Events": [
+      {
+        "id": "coll-1",
+        "url": "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?q=80&w=800&auto=format&fit=crop",
+        "type": "photo",
+        "caption": "Fun graduation backdrop with custom prop selections.",
+        "created_at": "2026-06-18T12:08:00Z"
+      }
+    ],
+    "Concerts & Festivals": [
+      {
+        "id": "conc-1",
+        "url": "https://images.unsplash.com/photo-1459749411175-04bf5292ceea?q=80&w=800&auto=format&fit=crop",
+        "type": "photo",
+        "caption": "Dynamic outdoor festival photo activation.",
+        "created_at": "2026-06-18T12:09:00Z"
+      }
+    ]
+  }
+}

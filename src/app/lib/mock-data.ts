@@ -18,6 +18,16 @@ export const SERVICES = [
     title: 'Brand Activations',
     description: 'Innovative digital sharing tools for modern brand engagement.',
     icon: 'Megaphone'
+  },
+  {
+    title: 'College Events',
+    description: 'Energetic photo booths with custom overlays for campuses and graduation celebrations.',
+    icon: 'GraduationCap'
+  },
+  {
+    title: 'Concerts & Festivals',
+    description: 'High-speed capture and instant sharing optimized for live music experiences.',
+    icon: 'Music'
   }
 ];
 
