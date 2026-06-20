@@ -1,12 +1,7 @@
 'use server';
 
 import { createClient } from '@/lib/supabase/server';
-import { redirect } from 'next/navigation';
 import { revalidatePath } from 'next/cache';
-import fs from 'fs/promises';
-import path from 'path';
-
-const BOOKINGS_FILE_PATH = path.join(process.cwd(), 'src/app/lib/bookings.json');
 
 export interface Booking {
   id: string;
@@ -28,24 +23,6 @@ export interface Booking {
   created_at: string;
   contact_details?: string;
   reach_method?: string;
-}
-
-async function readBookingsFromFile(): Promise<Booking[]> {
-  try {
-    const data = await fs.readFile(BOOKINGS_FILE_PATH, 'utf-8');
-    return JSON.parse(data);
-  } catch (error) {
-    console.error('Error reading bookings file:', error);
-    return [];
-  }
-}
-
-async function writeBookingsToFile(bookings: Booking[]): Promise<void> {
-  try {
-    await fs.writeFile(BOOKINGS_FILE_PATH, JSON.stringify(bookings, null, 2), 'utf-8');
-  } catch (error) {
-    console.error('Error writing bookings file:', error);
-  }
 }
 
 export async function createBookingAction(prevState: any, formData: FormData) {
@@ -78,51 +55,34 @@ export async function createBookingAction(prevState: any, formData: FormData) {
 
   const guestCount = guestCountStr ? parseInt(guestCountStr, 10) : null;
   const amount = 0;
-  const bookingId = `book-${Math.random().toString(36).substr(2, 9)}-${Date.now()}`;
 
-  const newBooking: Booking = {
-    id: bookingId,
-    user_id: user.id,
-    user_email: user.email || '',
-    user_name: clientName || profile?.full_name || user.email?.split('@')[0] || 'Unknown',
-    user_phone: profile?.phone || '',
-    user_company: profile?.company || '',
-    event_name: eventName,
-    event_date: new Date(startDateStr).toISOString(),
-    start_date: new Date(startDateStr).toISOString(),
-    end_date: new Date(endDateStr).toISOString(),
-    venue: venue,
-    status: 'Pending',
-    guest_count: guestCount,
-    budget: null,
-    package_name: 'Custom Curation',
-    amount: amount,
-    created_at: new Date().toISOString(),
-    contact_details: contactDetails || '',
-    reach_method: reachMethod || 'Phone Call',
-  };
-
-  // Insert into Supabase table (as backup / for normal user RLS policies if used elsewhere)
+  // Insert into Supabase table
   const { error: dbError } = await supabase
     .from('bookings')
     .insert({
       user_id: user.id,
       event_name: eventName,
       event_date: new Date(startDateStr).toISOString(),
+      start_date: new Date(startDateStr).toISOString(),
+      end_date: new Date(endDateStr).toISOString(),
       status: 'Pending',
       guest_count: guestCount,
       budget: null,
       package_name: 'Custom Curation',
       amount: amount,
+      venue: venue,
+      contact_details: contactDetails || '',
+      reach_method: reachMethod || 'Phone Call',
+      client_name: clientName || profile?.full_name || user.email?.split('@')[0] || 'Unknown',
+      client_email: user.email || '',
+      client_phone: profile?.phone || '',
+      client_company: profile?.company || '',
     });
 
   if (dbError) {
     console.error('Supabase DB booking insert error:', dbError);
+    return { error: dbError.message };
   }
-
-  const bookings = await readBookingsFromFile();
-  bookings.push(newBooking);
-  await writeBookingsToFile(bookings);
 
   revalidatePath('/dashboard');
   revalidatePath('/dashboard/bookings');
@@ -138,17 +98,38 @@ export async function getBookingsAction(): Promise<Booking[]> {
     return [];
   }
 
-  const bookings = await readBookingsFromFile();
+  const { data: dbBookings, error } = await supabase
+    .from('bookings')
+    .select('*')
+    .order('event_date', { ascending: true });
 
-  if (user.email === 'everaftermumbai@gmail.com') {
-    // Admin sees all bookings
-    return bookings.sort((a, b) => new Date(a.event_date).getTime() - new Date(b.event_date).getTime());
-  } else {
-    // Users only see their bookings
-    return bookings
-      .filter(b => b.user_id === user.id)
-      .sort((a, b) => new Date(a.event_date).getTime() - new Date(b.event_date).getTime());
+  if (error) {
+    console.error('Error fetching bookings from Supabase:', error);
+    return [];
   }
+
+  // Map the Supabase database object to our Booking interface
+  return (dbBookings || []).map((b: any) => ({
+    id: b.id,
+    user_id: b.user_id,
+    user_email: b.client_email || '',
+    user_name: b.client_name || 'Unknown',
+    user_phone: b.client_phone || '',
+    user_company: b.client_company || '',
+    event_name: b.event_name,
+    event_date: b.event_date,
+    start_date: b.start_date || b.event_date,
+    end_date: b.end_date || b.event_date,
+    venue: b.venue || '',
+    status: b.status,
+    guest_count: b.guest_count,
+    budget: b.budget,
+    package_name: b.package_name || 'Custom Curation',
+    amount: Number(b.amount || 0),
+    created_at: b.created_at,
+    contact_details: b.contact_details || '',
+    reach_method: b.reach_method || 'Phone Call',
+  }));
 }
 
 export async function deleteBookingAction(id: string) {
@@ -163,16 +144,18 @@ export async function deleteBookingAction(id: string) {
     return { error: 'Unauthorized. Admin access required.' };
   }
 
-  const bookings = await readBookingsFromFile();
-  const updatedBookings = bookings.filter(b => b.id !== id);
+  const { error } = await supabase
+    .from('bookings')
+    .delete()
+    .eq('id', id);
 
-  if (bookings.length === updatedBookings.length) {
-    return { error: 'Booking not found.' };
+  if (error) {
+    console.error('Error deleting booking from Supabase:', error);
+    return { error: error.message };
   }
 
-  await writeBookingsToFile(updatedBookings);
-
   revalidatePath('/dashboard');
+  revalidatePath('/dashboard/bookings');
   return { success: true, message: 'Booking enquiry deleted successfully.' };
 }
 
@@ -198,12 +181,17 @@ export async function getDashboardStatsAction() {
     .eq('id', user.id)
     .single();
 
-  const bookings = await readBookingsFromFile();
+  const { data: dbBookings, error } = await supabase
+    .from('bookings')
+    .select('*');
+
+  if (error) {
+    console.error('Error fetching bookings for dashboard stats:', error);
+  }
+
+  const userBookings = dbBookings || [];
   const isAdmin = user.email === 'everaftermumbai@gmail.com';
   
-  // Filter bookings based on role
-  const userBookings = isAdmin ? bookings : bookings.filter(b => b.user_id === user.id);
-
   const now = new Date();
   let activeCount = 0;
   let totalSpent = 0;
@@ -213,7 +201,7 @@ export async function getDashboardStatsAction() {
 
   userBookings.forEach(booking => {
     const eventDate = new Date(booking.event_date);
-    totalSpent += Number(booking.amount);
+    totalSpent += Number(booking.amount || 0);
 
     if (booking.status === 'Confirmed') {
       if (eventDate >= now) {
@@ -252,17 +240,18 @@ export async function confirmBookingAction(id: string) {
     return { error: 'Unauthorized. Admin access required.' };
   }
 
-  const bookings = await readBookingsFromFile();
-  const index = bookings.findIndex(b => b.id === id);
+  const { error } = await supabase
+    .from('bookings')
+    .update({ status: 'Confirmed' })
+    .eq('id', id);
 
-  if (index === -1) {
-    return { error: 'Booking not found.' };
+  if (error) {
+    console.error('Error confirming booking in Supabase:', error);
+    return { error: error.message };
   }
-
-  bookings[index].status = 'Confirmed';
-  await writeBookingsToFile(bookings);
 
   revalidatePath('/dashboard');
   revalidatePath('/dashboard/bookings');
   return { success: true, message: 'Booking enquiry marked as done.' };
 }
+
