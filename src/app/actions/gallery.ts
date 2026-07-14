@@ -2,11 +2,7 @@
 
 import { createClient } from '@/lib/supabase/server';
 import { revalidatePath } from 'next/cache';
-import fs from 'fs/promises';
 import path from 'path';
-
-const GALLERY_FILE_PATH = path.join(process.cwd(), 'src/app/lib/gallery.json');
-const UPLOADS_DIR = path.join(process.cwd(), 'public/uploads');
 
 export interface MediaItem {
   id: string;
@@ -21,26 +17,43 @@ export interface GalleryData {
   services: Record<string, MediaItem[]>;
 }
 
-async function readGalleryFile(): Promise<GalleryData> {
-  try {
-    const data = await fs.readFile(GALLERY_FILE_PATH, 'utf-8');
-    return JSON.parse(data);
-  } catch (error) {
-    console.error('Error reading gallery file:', error);
+export async function getGalleryAction(): Promise<GalleryData> {
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from('gallery')
+    .select('*')
+    .order('created_at', { ascending: false });
+
+  if (error) {
+    console.error('Error fetching gallery items:', error);
     return { experiences: [], services: {} };
   }
-}
 
-async function writeGalleryFile(data: GalleryData): Promise<void> {
-  try {
-    await fs.writeFile(GALLERY_FILE_PATH, JSON.stringify(data, null, 2), 'utf-8');
-  } catch (error) {
-    console.error('Error writing gallery file:', error);
-  }
-}
+  const galleryData: GalleryData = {
+    experiences: [],
+    services: {}
+  };
 
-export async function getGalleryAction(): Promise<GalleryData> {
-  return await readGalleryFile();
+  (data || []).forEach((item: any) => {
+    const mediaItem: MediaItem = {
+      id: item.id,
+      url: item.url,
+      type: item.type,
+      caption: item.caption || '',
+      created_at: item.created_at
+    };
+
+    if (item.target_type === 'experiences') {
+      galleryData.experiences.push(mediaItem);
+    } else {
+      if (!galleryData.services[item.target_type]) {
+        galleryData.services[item.target_type] = [];
+      }
+      galleryData.services[item.target_type].push(mediaItem);
+    }
+  });
+
+  return galleryData;
 }
 
 export async function addMediaAction(prevState: any, formData: FormData) {
@@ -63,20 +76,29 @@ export async function addMediaAction(prevState: any, formData: FormData) {
   let mediaUrl = '';
   let mediaType: 'photo' | 'video' = 'photo';
 
-  // Ensure uploads directory exists
-  try {
-    await fs.mkdir(UPLOADS_DIR, { recursive: true });
-  } catch (err) {
-    console.error('Failed to create uploads directory:', err);
-  }
-
   if (file && file.size > 0) {
-    // File upload
+    // Generate unique filename
     const filename = `${Date.now()}-${file.name.replace(/[^a-zA-Z0-9.-]/g, '_')}`;
-    const filePath = path.join(UPLOADS_DIR, filename);
-    const arrayBuffer = await file.arrayBuffer();
-    await fs.writeFile(filePath, Buffer.from(arrayBuffer));
-    mediaUrl = `/uploads/${filename}`;
+    
+    // Upload to Supabase Storage
+    const { data: uploadData, error: uploadError } = await supabase.storage
+      .from('gallery')
+      .upload(filename, file, {
+        cacheControl: '3600',
+        upsert: false
+      });
+
+    if (uploadError) {
+      console.error('Supabase storage upload error:', uploadError);
+      return { error: `Failed to upload file to storage: ${uploadError.message}` };
+    }
+
+    // Get Public URL
+    const { data: { publicUrl } } = supabase.storage
+      .from('gallery')
+      .getPublicUrl(filename);
+      
+    mediaUrl = publicUrl;
     
     // Check type based on filename extension
     const ext = path.extname(file.name).toLowerCase();
@@ -99,25 +121,20 @@ export async function addMediaAction(prevState: any, formData: FormData) {
     return { error: 'Please either select a file to upload or enter a media URL.' };
   }
 
-  const gallery = await readGalleryFile();
-  const newItem: MediaItem = {
-    id: `media-${Date.now()}-${Math.random().toString(36).substr(2, 5)}`,
-    url: mediaUrl,
-    type: mediaType,
-    caption,
-    created_at: new Date().toISOString()
-  };
+  // Insert into database
+  const { error: dbError } = await supabase
+    .from('gallery')
+    .insert({
+      url: mediaUrl,
+      type: mediaType,
+      caption,
+      target_type: targetType
+    });
 
-  if (targetType === 'experiences') {
-    gallery.experiences.unshift(newItem);
-  } else {
-    if (!gallery.services[targetType]) {
-      gallery.services[targetType] = [];
-    }
-    gallery.services[targetType].unshift(newItem);
+  if (dbError) {
+    console.error('Supabase DB gallery insert error:', dbError);
+    return { error: dbError.message };
   }
-
-  await writeGalleryFile(gallery);
   
   revalidatePath('/');
   revalidatePath('/dashboard/gallery');
@@ -133,39 +150,41 @@ export async function deleteMediaAction(id: string, targetType: string) {
     return { error: 'Unauthorized. Admin access required.' };
   }
 
-  const gallery = await readGalleryFile();
+  // Get the item first to check if we need to delete a file from Storage
+  const { data: itemToDelete, error: fetchError } = await supabase
+    .from('gallery')
+    .select('url')
+    .eq('id', id)
+    .single();
 
-  if (targetType === 'experiences') {
-    const itemToDelete = gallery.experiences.find(item => item.id === id);
-    gallery.experiences = gallery.experiences.filter(item => item.id !== id);
-    
-    // Optional: Clean up local uploaded file
-    if (itemToDelete && itemToDelete.url.startsWith('/uploads/')) {
-      const filePath = path.join(process.cwd(), 'public', itemToDelete.url);
-      try {
-        await fs.unlink(filePath);
-      } catch (err) {
-        console.error('Error deleting local file:', err);
-      }
-    }
-  } else {
-    if (gallery.services[targetType]) {
-      const itemToDelete = gallery.services[targetType].find(item => item.id === id);
-      gallery.services[targetType] = gallery.services[targetType].filter(item => item.id !== id);
-      
-      // Optional: Clean up local uploaded file
-      if (itemToDelete && itemToDelete.url.startsWith('/uploads/')) {
-        const filePath = path.join(process.cwd(), 'public', itemToDelete.url);
-        try {
-          await fs.unlink(filePath);
-        } catch (err) {
-          console.error('Error deleting local file:', err);
-        }
+  if (fetchError || !itemToDelete) {
+    return { error: 'Media item not found.' };
+  }
+
+  // Delete row from DB
+  const { error: deleteDbError } = await supabase
+    .from('gallery')
+    .delete()
+    .eq('id', id);
+
+  if (deleteDbError) {
+    return { error: deleteDbError.message };
+  }
+
+  // Delete file from Storage if it's a Supabase storage URL
+  const storageUrlPart = `/storage/v1/object/public/gallery/`;
+  if (itemToDelete.url.includes(storageUrlPart)) {
+    const parts = itemToDelete.url.split(storageUrlPart);
+    if (parts.length > 1) {
+      const filename = parts[1];
+      const { error: storageDeleteError } = await supabase.storage
+        .from('gallery')
+        .remove([filename]);
+      if (storageDeleteError) {
+        console.error('Error deleting file from Supabase storage:', storageDeleteError);
       }
     }
   }
-
-  await writeGalleryFile(gallery);
 
   revalidatePath('/');
   revalidatePath('/dashboard/gallery');

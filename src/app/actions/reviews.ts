@@ -2,10 +2,6 @@
 
 import { createClient } from '@/lib/supabase/server';
 import { revalidatePath } from 'next/cache';
-import fs from 'fs/promises';
-import path from 'path';
-
-const REVIEWS_FILE_PATH = path.join(process.cwd(), 'src/app/lib/reviews.json');
 
 export interface Review {
   id: string;
@@ -18,26 +14,28 @@ export interface Review {
   user_id?: string;
 }
 
-async function readReviewsFromFile(): Promise<Review[]> {
-  try {
-    const data = await fs.readFile(REVIEWS_FILE_PATH, 'utf-8');
-    return JSON.parse(data);
-  } catch (error) {
-    console.error('Error reading reviews file:', error);
+export async function getReviewsAction(): Promise<Review[]> {
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from('reviews')
+    .select('*')
+    .order('created_at', { ascending: false });
+
+  if (error) {
+    console.error('Error fetching reviews:', error);
     return [];
   }
-}
 
-async function writeReviewsToFile(reviews: Review[]): Promise<void> {
-  try {
-    await fs.writeFile(REVIEWS_FILE_PATH, JSON.stringify(reviews, null, 2), 'utf-8');
-  } catch (error) {
-    console.error('Error writing reviews file:', error);
-  }
-}
-
-export async function getReviewsAction(): Promise<Review[]> {
-  return await readReviewsFromFile();
+  return (data || []).map((rev: any) => ({
+    id: rev.id,
+    name: rev.name,
+    role: rev.role,
+    comment: rev.comment,
+    rating: rev.rating,
+    image: rev.image || `https://picsum.photos/seed/${rev.id}/100/100`,
+    created_at: rev.created_at,
+    user_id: rev.user_id
+  }));
 }
 
 export async function createReviewAction(prevState: any, formData: FormData) {
@@ -70,21 +68,21 @@ export async function createReviewAction(prevState: any, formData: FormData) {
 
   const name = profile?.full_name || user.email?.split('@')[0] || 'Anonymous';
 
-  const reviews = await readReviewsFromFile();
+  const { error: dbError } = await supabase
+    .from('reviews')
+    .insert({
+      name,
+      role: role || 'Client',
+      comment,
+      rating,
+      image: `https://picsum.photos/seed/${user.id}/100/100`,
+      user_id: user.id
+    });
 
-  const newReview: Review = {
-    id: `rev-${Date.now()}`,
-    name,
-    role: role || 'Client',
-    comment,
-    rating,
-    image: `https://picsum.photos/seed/${user.id}/100/100`,
-    created_at: new Date().toISOString(),
-    user_id: user.id
-  };
-
-  reviews.unshift(newReview);
-  await writeReviewsToFile(reviews);
+  if (dbError) {
+    console.error('Error inserting review:', dbError);
+    return { error: dbError.message };
+  }
 
   revalidatePath('/');
   revalidatePath('/dashboard');
@@ -104,14 +102,15 @@ export async function deleteReviewAction(id: string) {
     return { error: 'Unauthorized. Admin access required.' };
   }
 
-  const reviews = await readReviewsFromFile();
-  const updatedReviews = reviews.filter(rev => rev.id !== id);
+  const { error } = await supabase
+    .from('reviews')
+    .delete()
+    .eq('id', id);
 
-  if (reviews.length === updatedReviews.length) {
-    return { error: 'Review not found.' };
+  if (error) {
+    console.error('Error deleting review:', error);
+    return { error: error.message };
   }
-
-  await writeReviewsToFile(updatedReviews);
 
   revalidatePath('/');
   revalidatePath('/dashboard');

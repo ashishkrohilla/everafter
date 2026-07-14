@@ -2,10 +2,6 @@
 
 import { createClient } from '@/lib/supabase/server';
 import { revalidatePath } from 'next/cache';
-import fs from 'fs/promises';
-import path from 'path';
-
-const LOCATIONS_FILE_PATH = path.join(process.cwd(), 'src/app/lib/locations.json');
 
 export interface LocationItem {
   id: string;
@@ -13,26 +9,23 @@ export interface LocationItem {
   status: 'active' | 'coming soon';
 }
 
-async function readLocationsFile(): Promise<LocationItem[]> {
-  try {
-    const data = await fs.readFile(LOCATIONS_FILE_PATH, 'utf-8');
-    return JSON.parse(data);
-  } catch (error) {
-    console.error('Error reading locations file:', error);
+export async function getLocationsAction(): Promise<LocationItem[]> {
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from('locations')
+    .select('*')
+    .order('created_at', { ascending: true });
+
+  if (error) {
+    console.error('Error fetching locations:', error);
     return [];
   }
-}
 
-async function writeLocationsFile(data: LocationItem[]): Promise<void> {
-  try {
-    await fs.writeFile(LOCATIONS_FILE_PATH, JSON.stringify(data, null, 2), 'utf-8');
-  } catch (error) {
-    console.error('Error writing locations file:', error);
-  }
-}
-
-export async function getLocationsAction(): Promise<LocationItem[]> {
-  return await readLocationsFile();
+  return (data || []).map((loc: any) => ({
+    id: loc.id,
+    name: loc.name,
+    status: loc.status
+  }));
 }
 
 export async function addLocationAction(prevState: any, formData: FormData) {
@@ -50,21 +43,32 @@ export async function addLocationAction(prevState: any, formData: FormData) {
     return { error: 'Location Name and Status are required.' };
   }
 
-  const locations = await readLocationsFile();
-  
-  // Prevent duplicate names
-  if (locations.some(loc => loc.name.toLowerCase() === name.trim().toLowerCase())) {
+  // Prevent duplicate names by checking the database
+  const { data: existing, error: checkError } = await supabase
+    .from('locations')
+    .select('id')
+    .ilike('name', name.trim())
+    .limit(1);
+
+  if (checkError) {
+    console.error('Error checking duplicate location:', checkError);
+  }
+
+  if (existing && existing.length > 0) {
     return { error: 'Location already exists.' };
   }
 
-  const newLocation: LocationItem = {
-    id: `loc-${Date.now()}`,
-    name: name.trim(),
-    status
-  };
+  const { error: dbError } = await supabase
+    .from('locations')
+    .insert({
+      name: name.trim(),
+      status
+    });
 
-  locations.push(newLocation);
-  await writeLocationsFile(locations);
+  if (dbError) {
+    console.error('Error inserting location:', dbError);
+    return { error: dbError.message };
+  }
 
   revalidatePath('/');
   revalidatePath('/dashboard/locations');
@@ -80,14 +84,15 @@ export async function deleteLocationAction(id: string) {
     return { error: 'Unauthorized. Admin access required.' };
   }
 
-  const locations = await readLocationsFile();
-  const updatedLocations = locations.filter(loc => loc.id !== id);
+  const { error } = await supabase
+    .from('locations')
+    .delete()
+    .eq('id', id);
 
-  if (locations.length === updatedLocations.length) {
-    return { error: 'Location not found.' };
+  if (error) {
+    console.error('Error deleting location:', error);
+    return { error: error.message };
   }
-
-  await writeLocationsFile(updatedLocations);
 
   revalidatePath('/');
   revalidatePath('/dashboard/locations');
